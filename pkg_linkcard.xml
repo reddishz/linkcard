@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="package" method="upgrade">
+	<name>pkg_linkcard</name>
+	<packagename>linkcard</packagename>
+	<author>reddish</author>
+	<creationDate>2026-12-27</creationDate>
+	<copyright>(C) 2026 reddish</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE</license>
+	<version>1.0.0</version>
+	<description>Link Card package: system plugin.</description>
+	<blockChildUninstall>false</blockChildUninstall>
+	<files folder="packages">
+		<file type="plugin" id="linkcard" group="system">plg_system_linkcard.zip</file>
+	</files>
+</extension>
