@@ -4,14 +4,17 @@ Joomla 链接卡片扩展。
 
 为文章页和首页输出 Open Graph、Twitter Cards 和 JSON-LD，便于第三方站点生成链接预览。
 
+产品页：[https://srs.pub/](https://srs.pub/)
+
 ## 安装
 
-1. 在 Joomla 后台安装本产品的安装包。
-2. 启用 **System - Link Card**。
-3. 若要由本扩展写出 JSON-LD，请关闭 **System - Schema.org**。
-4. 若页面已有其他来源的 Open Graph，请关闭对方，避免重复标记。
+1. 下载当前安装包：[pkg_linkcard.zip](https://github.com/reddishz/linkcard/releases/latest/download/pkg_linkcard.zip)。也可以打开 [最新 Release](https://github.com/reddishz/linkcard/releases/latest)。该 `latest` 地址会指向当前最新正式发布。
+2. 在 Joomla 5.4 后台安装该安装包。
+3. 启用 **System - Link Card**。
+4. 若要由本扩展写出 JSON-LD，请关闭 **System - Schema.org**。
+5. 若页面已有其他来源的 Open Graph，请关闭对方，避免重复标记。
 
-安装后，站点会记住本产品的更新通道。之后可在 **系统 → 更新 → 扩展** 中检查并安装新版本。
+安装后，站点会记住本产品的更新通道。之后可在 **系统 → 更新 → 扩展** 中检查并安装新版本。变更说明见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 使用
 
@@ -20,4 +23,6 @@ Joomla 链接卡片扩展。
 - 封面优先使用页面图。可在插件参数中设置可选默认图。页面图和默认图都没有时，不输出图片元素。
 - 插件参数可分别开关文章页、首页、Open Graph、Twitter Cards、JSON-LD、缺图默认图和冲突提示。默认全部启用。
 
-许可证：GPL-2.0-or-later。
+问题反馈：[Issues](https://github.com/reddishz/linkcard/issues)
+
+许可证：[GPL-2.0-or-later](LICENSE)
