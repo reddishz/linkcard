@@ -3,6 +3,15 @@
 	<changelog>
 		<element>pkg_linkcard</element>
 		<type>package</type>
+		<version>1.2.0</version>
+		<change>
+			<item>有页面图时，Twitter Cards 使用大图卡片。</item>
+			<item>仅使用默认图时，Twitter Cards 使用小图卡片，并输出该默认图。</item>
+		</change>
+	</changelog>
+	<changelog>
+		<element>pkg_linkcard</element>
+		<type>package</type>
 		<version>1.1.0</version>
 		<addition>
 			<item>提供 Joomla 扩展更新通道，便于发现并安装新版本。</item>

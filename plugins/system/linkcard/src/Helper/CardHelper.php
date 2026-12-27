@@ -90,6 +90,7 @@ class CardHelper
             'title' => $siteName,
             'description' => $siteDesc,
             'image' => '',
+            'page_image' => false,
             'author' => '',
             'published' => '',
             'modified' => '',
@@ -108,6 +109,7 @@ class CardHelper
                     $siteDesc,
                 ]);
                 $fields['image'] = $this->articleImage($article);
+                $fields['page_image'] = $fields['image'] !== '';
                 $fields['author'] = $this->firstText([
                     (string) ($article->created_by_alias ?? ''),
                     (string) ($article->author ?? ''),
@@ -172,7 +174,7 @@ class CardHelper
      */
     public function twitterTags(array $fields): array
     {
-        $card = $fields['image'] !== '' ? 'summary_large_image' : 'summary';
+        $card = !empty($fields['page_image']) ? 'summary_large_image' : 'summary';
         $tags = [
             $this->metaName('twitter:card', $card),
             $this->metaName('twitter:title', (string) $fields['title']),
