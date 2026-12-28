@@ -10,11 +10,19 @@ Joomla 链接卡片扩展。
 
 ## 安装
 
-1. 下载当前安装包：[pkg_linkcard.zip](https://github.com/reddishz/linkcard/releases/latest/download/pkg_linkcard.zip)。也可以打开 [最新 Release](https://github.com/reddishz/linkcard/releases/latest)。该 `latest` 地址会指向当前最新正式发布。
-2. 在 Joomla 5.4 后台安装该安装包。
-3. 启用 **System - Link Card**。
-4. 若要由本扩展写出 JSON-LD，请关闭 **System - Schema.org**。
-5. 若页面已有其他来源的 Open Graph，请关闭对方，避免重复标记。
+1. 在 Joomla 5.4 后台打开 **系统 → 安装 → 扩展**，两种方式任选：
+   - **从网址安装**：切换到 **Install from URL**，填入下面的地址并安装。
+
+     ```text
+     https://github.com/reddishz/linkcard/releases/latest/download/pkg_linkcard.zip
+     ```
+
+   - **上传安装包**：下载 [pkg_linkcard.zip](https://github.com/reddishz/linkcard/releases/latest/download/pkg_linkcard.zip)，再切换到 **Upload Package File** 上传安装。
+
+   以上地址始终指向最新正式版。
+2. 启用 **System - Link Card**。
+3. 若要由本扩展写出 JSON-LD，请关闭 **System - Schema.org**。
+4. 若页面已有其他来源的 Open Graph，请关闭对方，避免重复标记。
 
 安装后，站点会记住本产品的更新通道。之后可在 **系统 → 更新 → 扩展** 中检查并安装新版本。变更说明见 [CHANGELOG.md](CHANGELOG.md)。
 
