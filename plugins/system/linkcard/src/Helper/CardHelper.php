@@ -423,7 +423,7 @@ class CardHelper
         $intro = trim((string) $article->images->get('image_intro', ''));
         $full = trim((string) $article->images->get('image_fulltext', ''));
 
-        return $intro !== '' ? $intro : $full;
+        return $full !== '' ? $full : $intro;
     }
 
     private function articleUrl(object $article): string
