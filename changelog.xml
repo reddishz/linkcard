@@ -3,6 +3,19 @@
 	<changelog>
 		<element>pkg_linkcard</element>
 		<type>package</type>
+		<version>1.3.0</version>
+		<addition>
+			<item>默认图分为默认大图和默认小图，可分别设置；原有默认图作为默认大图继续使用。</item>
+			<item>新增卡片样式：自动、优先大图、优先小图，默认为自动。</item>
+		</addition>
+		<change>
+			<item>只有默认图时，卡片类型改由卡片样式决定；自动样式下，默认大图使用大图卡片。</item>
+			<item>自动样式下，页面图小于 300×157 像素时使用小图卡片。</item>
+		</change>
+	</changelog>
+	<changelog>
+		<element>pkg_linkcard</element>
+		<type>package</type>
 		<version>1.2.0</version>
 		<change>
 			<item>有页面图时，Twitter Cards 使用大图卡片。</item>

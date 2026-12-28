@@ -17,6 +17,9 @@ use Joomla\Registry\Registry;
 
 class CardHelper
 {
+    private const LARGE_MIN_WIDTH = 300;
+    private const LARGE_MIN_HEIGHT = 157;
+
     public function __construct(
         private DatabaseInterface $db,
         private CMSApplicationInterface $app,
@@ -86,11 +89,12 @@ class CardHelper
     {
         $siteName = (string) $this->app->get('sitename');
         $siteDesc = (string) $this->app->get('MetaDesc');
+        $pageImage = '';
         $fields = [
             'title' => $siteName,
             'description' => $siteDesc,
             'image' => '',
-            'page_image' => false,
+            'card' => 'summary',
             'author' => '',
             'published' => '',
             'modified' => '',
@@ -108,8 +112,7 @@ class CardHelper
                     (string) $article->metadesc,
                     $siteDesc,
                 ]);
-                $fields['image'] = $this->articleImage($article);
-                $fields['page_image'] = $fields['image'] !== '';
+                $pageImage = $this->articleImage($article);
                 $fields['author'] = $this->firstText([
                     (string) ($article->created_by_alias ?? ''),
                     (string) ($article->author ?? ''),
@@ -127,9 +130,7 @@ class CardHelper
             $fields['url'] = $this->homeUrl();
         }
 
-        if ($fields['image'] === '') {
-            $fields['image'] = $this->defaultImage();
-        }
+        [$fields['image'], $fields['card']] = $this->selectCover($pageImage);
 
         if ($fields['description'] === '') {
             $fields['description'] = $fields['title'];
@@ -174,9 +175,8 @@ class CardHelper
      */
     public function twitterTags(array $fields): array
     {
-        $card = !empty($fields['page_image']) ? 'summary_large_image' : 'summary';
         $tags = [
-            $this->metaName('twitter:card', $card),
+            $this->metaName('twitter:card', (string) $fields['card']),
             $this->metaName('twitter:title', (string) $fields['title']),
             $this->metaName('twitter:description', (string) $fields['description']),
         ];
@@ -310,12 +310,105 @@ class CardHelper
         return $row ?: null;
     }
 
-    private function articleImage(object $article): string
+    /**
+     * Choose the cover image and the matching Twitter card type.
+     *
+     * @return  array{0: string, 1: string}
+     */
+    private function selectCover(string $pageImage): array
     {
-        $intro = (string) $article->images->get('image_intro', '');
-        $full = (string) $article->images->get('image_fulltext', '');
-        $raw = $intro !== '' ? $intro : $full;
+        $style = $this->cardStyle();
 
+        if ($pageImage !== '') {
+            $small = $style === 'small' || ($style === 'auto' && $this->isTooSmall($pageImage));
+
+            return [$this->imageUrl($pageImage), $small ? 'summary' : 'summary_large_image'];
+        }
+
+        if (!$this->enabled('enable_default_image')) {
+            return ['', 'summary'];
+        }
+
+        $large = trim((string) $this->params->get('default_image', ''));
+        $small = trim((string) $this->params->get('default_image_small', ''));
+
+        if ($style === 'small') {
+            return [$this->imageUrl($small !== '' ? $small : $large), 'summary'];
+        }
+
+        if ($large !== '') {
+            return [$this->imageUrl($large), 'summary_large_image'];
+        }
+
+        return [$this->imageUrl($small), 'summary'];
+    }
+
+    private function cardStyle(): string
+    {
+        $style = (string) $this->params->get('card_style', 'auto');
+
+        return \in_array($style, ['auto', 'large', 'small'], true) ? $style : 'auto';
+    }
+
+    /**
+     * An image whose size cannot be determined is not treated as too small.
+     */
+    private function isTooSmall(string $raw): bool
+    {
+        [$width, $height] = $this->imageSize($raw);
+
+        return $width > 0 && $height > 0
+            && ($width < self::LARGE_MIN_WIDTH || $height < self::LARGE_MIN_HEIGHT);
+    }
+
+    /**
+     * Read the size from the local file, then from the media field data. Remote images are not fetched.
+     *
+     * @return  array{0: int, 1: int}
+     */
+    private function imageSize(string $raw): array
+    {
+        $file = $this->localFile($this->imageUrl($raw));
+        $info = $file !== null ? @getimagesize($file) : false;
+
+        if ($info && $info[0] > 0 && $info[1] > 0) {
+            return [(int) $info[0], (int) $info[1]];
+        }
+
+        $attributes = HTMLHelper::_('cleanImageUrl', $raw)->attributes ?? [];
+
+        return [(int) ($attributes['width'] ?? 0), (int) ($attributes['height'] ?? 0)];
+    }
+
+    private function localFile(string $url): ?string
+    {
+        $root = preg_replace('#^https?://#i', '', $this->siteRoot());
+        $target = preg_replace('#^https?://#i', '', $url);
+
+        if (stripos($target, $root) !== 0) {
+            return null;
+        }
+
+        $path = preg_replace('/[?#].*$/s', '', substr($target, \strlen($root)));
+        $base = realpath(JPATH_ROOT);
+
+        foreach ([$path, rawurldecode($path)] as $candidate) {
+            if ($candidate === '' || str_contains($candidate, "\0")) {
+                continue;
+            }
+
+            $file = realpath(JPATH_ROOT . '/' . $candidate);
+
+            if ($base !== false && $file !== false && is_file($file) && str_starts_with($file, $base . DIRECTORY_SEPARATOR)) {
+                return $file;
+            }
+        }
+
+        return null;
+    }
+
+    private function imageUrl(string $raw): string
+    {
         if ($raw === '') {
             return '';
         }
@@ -325,21 +418,12 @@ class CardHelper
         return $this->absolute((string) ($clean->url ?? $raw));
     }
 
-    private function defaultImage(): string
+    private function articleImage(object $article): string
     {
-        if (!$this->enabled('enable_default_image')) {
-            return '';
-        }
+        $intro = trim((string) $article->images->get('image_intro', ''));
+        $full = trim((string) $article->images->get('image_fulltext', ''));
 
-        $raw = trim((string) $this->params->get('default_image', ''));
-
-        if ($raw === '') {
-            return '';
-        }
-
-        $clean = HTMLHelper::_('cleanImageUrl', $raw);
-
-        return $this->absolute((string) ($clean->url ?? $raw));
+        return $intro !== '' ? $intro : $full;
     }
 
     private function articleUrl(object $article): string
