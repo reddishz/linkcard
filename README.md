@@ -6,7 +6,7 @@ Joomla 链接卡片扩展。
 
 ![链接卡片示意图：没有标记、小图卡片、大图卡片](assets/card-preview.png)
 
-产品页：[https://srs.pub/](https://srs.pub/)
+产品页：[不到半天上线两个插件，我只操心设计](https://srs.pub/case/design-centric-ai-coding.html)
 
 ## 安装
 
