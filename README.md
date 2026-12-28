@@ -4,6 +4,8 @@ Joomla 链接卡片扩展。
 
 为文章页和首页输出 Open Graph、Twitter Cards 和 JSON-LD，便于第三方站点生成链接预览。
 
+![链接卡片示意图：没有标记、小图卡片、大图卡片](assets/card-preview.png)
+
 产品页：[https://srs.pub/](https://srs.pub/)
 
 ## 安装
@@ -17,6 +19,8 @@ Joomla 链接卡片扩展。
 安装后，站点会记住本产品的更新通道。之后可在 **系统 → 更新 → 扩展** 中检查并安装新版本。变更说明见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 使用
+
+![插件设置示意图：默认大图、默认小图和卡片样式](assets/settings.png)
 
 - 文章页输出标题、摘要、作者、日期和规范链接；有图时输出封面。
 - 首页输出标题、摘要和规范链接；作者和日期有可用值时一并输出。
