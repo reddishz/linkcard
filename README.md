@@ -1,10 +1,54 @@
 # linkcard
 
+Link cards for Joomla.
+
+Article pages and the home page publish Open Graph, Twitter Cards and JSON-LD, so other sites can show a link preview.
+
+![Before: a chat message is only a long address. After: the same link shows a cover, title and summary.](assets/card-compare-en.png)
+
+Product page: [以设计为边界，代码靠 AI：两个 Joomla 插件的实战案例](https://srs.pub/case/design-centric-ai-coding.html)
+
+## Install
+
+1. In the Joomla 5.4 administrator, open **System → Install → Extensions**. Use either method:
+   - **Install from URL**: switch to **Install from URL**, paste the address below, and install.
+
+     ```text
+     https://github.com/reddishz/linkcard/releases/latest/download/pkg_linkcard.zip
+     ```
+
+   - **Upload the package**: download [pkg_linkcard.zip](https://github.com/reddishz/linkcard/releases/latest/download/pkg_linkcard.zip), switch to **Upload Package File**, and upload it.
+
+   Both addresses always point to the latest stable release.
+2. Enable **System - Link Card**.
+3. To let this extension write JSON-LD, disable **System - Schema.org**.
+4. If the page already has Open Graph from another source, disable that source so the tags are not duplicated.
+
+After installation, the site remembers this product's update channel. Later versions can be checked and installed under **System → Update → Extensions**. See [CHANGELOG.md](CHANGELOG.md).
+
+## Use
+
+![Plugin settings: default large image, default small image, and card style.](assets/settings-en.png)
+
+- Article pages publish the title, summary, author, date and canonical link, and the cover when there is an image.
+- The home page publishes the title, summary and canonical link. Author and date are included when a value is available.
+- The cover prefers the page image. On an article page that is the full-article image, or the intro image if there is no full-article image. The plugin can set a default large image (suggested 1200×630 pixels) and a default small image (suggested square image of at least 144×144 pixels). Either may be left empty. If there is no page image and no default image, no image tag is published.
+- Card style can be Automatic, Prefer large, or Prefer small. The default is Automatic: a large card is preferred, and a small card is used when the page image is smaller than 300×157 pixels or only the default small image is set. The receiving site decides the final display.
+- Article pages, the home page, Open Graph, Twitter Cards, JSON-LD, the missing-image default, and the duplicate-output warning can each be switched off. All are on by default.
+
+Issues: [Issues](https://github.com/reddishz/linkcard/issues)
+
+License: [GPL-2.0-or-later](LICENSE)
+
+---
+
+# linkcard
+
 Joomla 链接卡片扩展。
 
 为文章页和首页输出 Open Graph、Twitter Cards 和 JSON-LD，便于第三方站点生成链接预览。
 
-![链接卡片示意图：没有标记、小图卡片、大图卡片](assets/card-preview.png)
+![之前：聊天里只有一长串地址。之后：同一个链接带上封面、标题和摘要。](assets/card-compare.png)
 
 产品页：[以设计为边界，代码靠 AI：两个 Joomla 插件的实战案例](https://srs.pub/case/design-centric-ai-coding.html)
 
